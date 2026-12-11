@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  textarea, input, .font-typing {
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .athz-front-surface {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 68% 50% at 50% 20%, rgba(255, 255, 255, 0.055), transparent 72%),
+    radial-gradient(ellipse 42% 32% at 52% 48%, rgba(255, 255, 255, 0.02), transparent 74%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+/* Markdown prose typography */
+.ai-prose {
+  line-height: 1.68;
+  font-size: 0.9375rem;
+}
+
+.ai-prose > *:first-child {
+  margin-top: 0;
+}
+
+.ai-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.ai-prose p {
+  margin-top: 0.72em;
+  margin-bottom: 0.72em;
+}
+
+.ai-prose h1,
+.ai-prose h2,
+.ai-prose h3,
+.ai-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.35em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.ai-prose h1 { font-size: 1.25rem; }
+.ai-prose h2 { font-size: 1.125rem; }
+.ai-prose h3 { font-size: 1rem; }
+
+.ai-prose ul,
+.ai-prose ol {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+  padding-left: 1.4em;
+}
+
+.ai-prose ul { list-style-type: disc; }
+.ai-prose ol { list-style-type: decimal; }
+
+.ai-prose li {
+  margin-top: 0.28em;
+  margin-bottom: 0.28em;
+}
+
+.ai-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.55em 0.95em;
+  border-left: 2px solid rgba(161, 161, 170, 0.5);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.ai-prose pre {
+  margin: 0.9em 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.65rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  background: #0a0a0a;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html:not(.dark) .ai-prose pre {
+  background: #f4f4f5;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+}
+
+.ai-prose :not(pre) > code {
+  font-size: 0.84em;
+  padding: 0.15em 0.38em;
+  border-radius: 0.3rem;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.ai-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-prose th,
+.ai-prose td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  text-align: left;
+}
+
+.ai-prose th {
+  font-weight: 600;
+}
+
+.ai-prose a {
+  color: #09090b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .ai-prose a {
+  color: #f4f4f5;
+}
+
+.athz-ticker-viewport {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.athz-ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  will-change: transform;
+  animation: athz-ticker-scroll 18s linear infinite;
+}
+
+.athz-ticker-viewport:hover .athz-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes athz-ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .athz-ticker-track {
+    padding-left: 0;
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-prose {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .ai-prose table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+}

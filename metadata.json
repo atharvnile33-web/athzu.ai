@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel",
+  "description": "A personal AI workspace with persistent memory, task management, grounded search, and private notes.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

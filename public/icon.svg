@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#000000" />
+  <rect x="24" y="24" width="464" height="464" rx="96" stroke="#27272A" stroke-width="6" />
+  <defs>
+    <linearGradient id="athzLogoGrad" x1="128" y1="96" x2="384" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#E4E4E7" />
+      <stop offset="100%" stop-color="#71717A" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M256 108L382 384H319L256 242L193 384H130L256 108Z"
+    fill="url(#athzLogoGrad)"
+  />
+  <path
+    d="M196 314H316"
+    stroke="#FFFFFF"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+</svg>
